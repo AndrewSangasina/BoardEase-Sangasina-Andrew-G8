@@ -1,0 +1,46 @@
+{% extends "accounts/base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div>
+    <h1 class="h3 mb-1">{% if can_manage %}My properties{% else %}Available properties{% endif %}</h1>
+    <p class="text-muted mb-0">
+      {% if can_manage %}Manage your property listings and room rates.{% else %}Browse properties with rooms available for rent.{% endif %}
+    </p>
+  </div>
+  {% if can_manage %}
+    <a class="btn btn-primary" href="{% url 'rentals:property_create' %}">
+      <i class="bi bi-plus-lg me-1"></i>Add property
+    </a>
+  {% endif %}
+</div>
+
+{% if properties %}
+  <div class="row g-3">
+    {% for property in properties %}
+      <div class="col-md-6 col-xl-4">
+        <div class="card h-100 shadow-sm border-0">
+          <div class="card-body">
+            <h2 class="h5 card-title">{{ property.name }}</h2>
+            <p class="text-muted"><i class="bi bi-geo-alt me-1"></i>{{ property.address }}</p>
+            {% if property.description %}<p>{{ property.description|truncatewords:24 }}</p>{% endif %}
+            <p class="mb-3">
+              <span class="badge text-bg-primary">{{ property.rooms.count }} room{{ property.rooms.count|pluralize }}</span>
+            </p>
+            <a class="btn btn-outline-primary btn-sm" href="{% url 'rentals:property_detail' property.id %}">
+              {% if can_manage %}Manage rooms{% else %}View available rooms{% endif %}
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    {% if can_manage %}
+      You have no properties yet. Add a property to start listing rooms.
+    {% else %}
+      There are no available rooms at the moment.
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

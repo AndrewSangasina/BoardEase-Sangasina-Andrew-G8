@@ -28,19 +28,20 @@
         {% if user.is_authenticated %}
           {% if user.role.role_name == "Caretaker" %}
             <li class="nav-item"><a class="nav-link" href="{% url 'caretaker_dashboard' %}">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'rentals:property_list' %}">Available rooms</a></li>
             <li class="nav-item"><a class="nav-link" href="#">Tenants</a></li>
             <li class="nav-item"><a class="nav-link" href="#">Leases</a></li>
             <li class="nav-item"><a class="nav-link" href="#">Payments</a></li>
             <li class="nav-item"><a class="nav-link" href="#">Maintenance</a></li>
           {% elif user.role.role_name == "Tenant" %}
             <li class="nav-item"><a class="nav-link" href="{% url 'tenant_dashboard' %}">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'rentals:property_list' %}">Available rooms</a></li>
             <li class="nav-item"><a class="nav-link" href="#">My Lease</a></li>
             <li class="nav-item"><a class="nav-link" href="#">My Invoices</a></li>
             <li class="nav-item"><a class="nav-link" href="#">Request Repair</a></li>
           {% else %}
             <li class="nav-item"><a class="nav-link" href="{% url 'landlord_dashboard' %}">Dashboard</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Properties</a></li>
-            <li class="nav-item"><a class="nav-link" href="#">Rooms</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'rentals:property_list' %}">Properties &amp; rooms</a></li>
             <li class="nav-item"><a class="nav-link" href="#">Accounts</a></li>
             <li class="nav-item"><a class="nav-link" href="#">Reports</a></li>
           {% endif %}

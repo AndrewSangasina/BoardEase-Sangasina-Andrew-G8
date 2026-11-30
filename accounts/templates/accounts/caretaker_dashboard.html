@@ -3,6 +3,7 @@
 <div class="mb-4">
   <h3 class="mb-0">Caretaker Dashboard</h3>
   <p class="text-muted">Welcome, {{ user.get_full_name|default:user.username }}.</p>
+  <a class="btn btn-primary" href="{% url 'rentals:property_list' %}">Browse available rooms</a>
 </div>
 <div class="row g-3">
   {% include "accounts/_card.html" with icon="person-vcard" title="Tenants" text="Register tenants and leases" %}

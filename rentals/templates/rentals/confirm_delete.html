@@ -1,0 +1,18 @@
+{% extends "accounts/base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-6">
+    <div class="card border-danger shadow-sm">
+      <div class="card-body p-4">
+        <h1 class="h3 text-danger">{{ title }}</h1>
+        <p>Are you sure you want to delete <strong>{{ item_name }}</strong>? This action cannot be undone.</p>
+        <form method="post">
+          {% csrf_token %}
+          <button class="btn btn-danger" type="submit">Delete</button>
+          <a class="btn btn-outline-secondary" href="{{ cancel_url }}">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
