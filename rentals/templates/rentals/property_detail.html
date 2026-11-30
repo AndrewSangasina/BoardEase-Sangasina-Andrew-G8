@@ -1,0 +1,66 @@
+{% extends "accounts/base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+  <div>
+    <a class="text-decoration-none" href="{% url 'rentals:property_list' %}">&larr; Properties</a>
+    <h1 class="h3 mt-2 mb-1">{{ property.name }}</h1>
+    <p class="text-muted mb-2"><i class="bi bi-geo-alt me-1"></i>{{ property.address }}</p>
+    {% if property.description %}<p class="mb-0">{{ property.description }}</p>{% endif %}
+  </div>
+  {% if can_manage %}
+    <div class="d-flex gap-2">
+      <a class="btn btn-outline-primary" href="{% url 'rentals:property_update' property.id %}">Edit property</a>
+      <a class="btn btn-outline-danger" href="{% url 'rentals:property_delete' property.id %}">Delete property</a>
+    </div>
+  {% endif %}
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="h4 mb-0">{% if can_manage %}Rooms{% else %}Available rooms{% endif %}</h2>
+  {% if can_manage %}
+    <a class="btn btn-primary btn-sm" href="{% url 'rentals:room_create' property.id %}">
+      <i class="bi bi-plus-lg me-1"></i>Add room
+    </a>
+  {% endif %}
+</div>
+
+{% if rooms %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle bg-white">
+      <thead>
+        <tr>
+          <th>Room</th>
+          <th>Description</th>
+          <th>Monthly rent</th>
+          <th>Capacity</th>
+          {% if can_manage %}<th>Status</th><th>Actions</th>{% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for room in rooms %}
+          <tr>
+            <th scope="row">{{ room.room_number }}</th>
+            <td>{{ room.description|default:"—" }}</td>
+            <td>₱{{ room.rent_amount|floatformat:2 }}</td>
+            <td>{{ room.max_occupants }}</td>
+            {% if can_manage %}
+              <td>
+                {% if room.is_available %}<span class="badge text-bg-success">Available</span>
+                {% else %}<span class="badge text-bg-secondary">Unavailable</span>{% endif %}
+              </td>
+              <td>
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'rentals:room_update' property.id room.id %}">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" href="{% url 'rentals:room_delete' property.id room.id %}">Delete</a>
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <div class="alert alert-info">
+    {% if can_manage %}No rooms have been added to this property yet.{% else %}No rooms are currently available at this property.{% endif %}
+  </div>
+{% endif %}
+{% endblock %}

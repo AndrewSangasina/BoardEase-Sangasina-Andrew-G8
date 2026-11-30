@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "accounts",
+    "rentals.apps.RentalsConfig",
 ]
 
 MIDDLEWARE = [
@@ -89,3 +90,5 @@ LOGOUT_REDIRECT_URL = "login"
 
 CSRF_COOKIE_NAME = "boardease_csrftoken"
 SESSION_COOKIE_NAME = "boardease_sessionid"
+# Map Django message levels to Bootstrap alert classes
+MESSAGE_TAGS = {40: "danger"}
