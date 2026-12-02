@@ -39,7 +39,7 @@
             <li class="nav-item"><a class="nav-link" href="#">My Lease</a></li>
             <li class="nav-item"><a class="nav-link" href="#">My Invoices</a></li>
             <li class="nav-item"><a class="nav-link" href="#">Request Repair</a></li>
-          {% else %}
+          {% elif user.role.role_name == "Landlord" or user.is_superuser %}
             <li class="nav-item"><a class="nav-link" href="{% url 'landlord_dashboard' %}">Dashboard</a></li>
             <li class="nav-item"><a class="nav-link" href="{% url 'rentals:property_list' %}">Properties &amp; rooms</a></li>
             <li class="nav-item"><a class="nav-link" href="#">Accounts</a></li>
@@ -78,5 +78,25 @@
 
 <footer class="text-center text-muted small py-3">BoardEase &copy; 2026</footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Stop double-clicks from submitting a form twice. The server also guards against
+  // duplicates (unique constraints + redirect after POST); this just avoids the extra request.
+  document.addEventListener("submit", function (event) {
+    var form = event.target;
+    if (form.dataset.submitted) { event.preventDefault(); return; }
+    form.dataset.submitted = "true";
+    window.setTimeout(function () {
+      form.querySelectorAll("button:not([type=button])").forEach(function (b) { b.disabled = true; });
+    }, 0);
+  });
+  // Re-enable forms if the browser restores the page from its back/forward cache.
+  window.addEventListener("pageshow", function (event) {
+    if (!event.persisted) { return; }
+    document.querySelectorAll("form").forEach(function (form) {
+      delete form.dataset.submitted;
+      form.querySelectorAll("button").forEach(function (b) { b.disabled = false; });
+    });
+  });
+</script>
 </body>
 </html>
