@@ -6,6 +6,7 @@
       <div class="card-body p-4">
         <h1 class="h3 text-danger">{{ title }}</h1>
         <p>Are you sure you want to delete <strong>{{ item_name }}</strong>? This action cannot be undone.</p>
+        {% if warning %}<div class="alert alert-warning py-2">{{ warning }}</div>{% endif %}
         <form method="post">
           {% csrf_token %}
           <button class="btn btn-danger" type="submit">Delete</button>
