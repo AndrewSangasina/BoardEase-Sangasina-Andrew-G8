@@ -23,7 +23,7 @@ Open **Properties & rooms** from the landlord dashboard to manage inventory, or 
 
 ## Deployment
 
-**Live site:** https://YOUR-APP.onrender.com  (replace with your real Render URL)
+**Live site:** https://boardease-sangasina-andrew-g8.onrender.com
 **Repository:** https://github.com/AndrewSangasina/BoardEase-Sangasina-Andrew-G8
 
 Hosted on Render (free web service, gunicorn) with a Supabase PostgreSQL database. The free tier sleeps when idle, so the first load can take 30-60 seconds.
