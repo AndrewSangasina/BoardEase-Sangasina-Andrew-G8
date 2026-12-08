@@ -15,3 +15,8 @@ urlpatterns = [
     # so serve /media/ explicitly. Render's free disk is ephemeral: uploads reset on redeploy.
     re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT}),
 ]
+
+
+
+
+# PD4: serves uploaded media explicitly because DEBUG=False in production

@@ -5,3 +5,6 @@ __pycache__/
 media/
 staticfiles/
 db.sqlite3
+
+
+# PD4: staticfiles and local sqlite are not committed
