@@ -1,7 +1,7 @@
 from django.conf import settings
-from django.conf.urls.static import static
 from django.contrib import admin
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.static import serve
 
 # With DEBUG=False Django automatically renders the custom pages in templates/:
 # 400.html, 403.html, 403_csrf.html (CSRF failures), 404.html and 500.html.
@@ -11,4 +11,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("", include("accounts.urls")),
     path("rentals/", include("rentals.urls")),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    # Uploaded profile photos. Django's static() helper does nothing when DEBUG=False,
+    # so serve /media/ explicitly. Render's free disk is ephemeral: uploads reset on redeploy.
+    re_path(r"^media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT}),
+]
