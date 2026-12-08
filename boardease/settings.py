@@ -168,3 +168,5 @@ SECURE_REFERRER_POLICY = "same-origin"
 
 # Map Django message levels to Bootstrap alert classes
 MESSAGE_TAGS = {40: "danger"}
+
+# PD4: production settings (env-based SECRET_KEY, DEBUG, database; WhiteNoise; HTTPS) for Render

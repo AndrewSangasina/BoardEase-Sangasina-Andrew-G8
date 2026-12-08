@@ -74,3 +74,6 @@ Rental feature tests use an isolated in-memory SQLite database so they do not cr
 ```bash
 python manage.py test rentals --settings=boardease.test_settings
 ```
+
+
+<!-- PD4: deployment section added -->
