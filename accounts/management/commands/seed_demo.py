@@ -69,3 +69,7 @@ class Command(BaseCommand):
                               "created_by": landlord},
                 )
         self.stdout.write(self.style.SUCCESS("Demo data ready."))
+
+
+
+# PD4: seeds test accounts per role and sample properties for the deployed demo

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# PD4: Render build script (install, collectstatic, migrate, seed)
 # Render build script (exit on first error)
 set -o errexit
 
